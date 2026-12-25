@@ -7,7 +7,12 @@
     <style>
         body {
             font-family: 宋体, SimSun, serif;
-            margin: 72pt 90pt;
+            margin: 0;
+            padding: 72pt 90pt 0 90pt;
+            min-height: 100vh;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
             word-wrap: break-word;
             word-break: break-word;
         }
@@ -176,24 +181,51 @@
             margin-left: 8pt;
         }
 
-        /* ---------- 页脚 ---------- */
-        .page-footer {
+        /* ---------- 底部页面导航（iframe 调用公共导航） ---------- */
+        .nav-frame-wrap {
             margin-top: 36pt;
-            padding: 18pt 24pt;
-            background: linear-gradient(to bottom, #FFFFFF 0%, #E6F2FF 100%);
+            margin-bottom: 24pt;
+            width: 100%;
+        }
+        .nav-frame-wrap iframe {
+            width: 100%;
+            height: 280px;          /* 初始高度，加载后由脚本自适应 */
+            border: 0;
+            display: block;
+            margin: 0;
+            vertical-align: top;
+            background: transparent;
+        }
+        @media screen and (max-width: 768px) {
+            .nav-frame-wrap { margin-top: 24pt; margin-bottom: 16pt; }
+            .nav-frame-wrap iframe { height: 240px; }
+        }
+
+
+        /* ---------- 页脚容器（iframe 调用公共页脚） ---------- */
+        .page-footer-wrap {
+            margin-top: auto;
+            margin-right: -90pt;
+            margin-bottom: 0;
+            margin-left: -90pt;
+            padding: 0;
+            line-height: 0;
+            width: auto;
             text-align: center;
         }
-        .page-footer .author {
-            margin: 0;
-            color: rgb(0, 120, 215);
-        }
-        .page-footer .author a {
-            color: inherit;
+        .page-footer-wrap iframe {
+            width: 100%;
+            height: 90px;
+            border: 0;
+            display: block;
+            margin: 0 auto;
+            vertical-align: top;
+            background: transparent;
         }
 
         /* ---------- 移动端适配 ---------- */
         @media screen and (max-width: 768px) {
-            body { margin: 12pt 10pt; }
+            body { margin: 0; padding: 12pt 10pt 0 10pt; }
             h1 { font-size: 22pt; }
             .sec1 { font-size: 18pt; margin-left: 0; text-indent: 0; }
             .sec2 { font-size: 15pt; margin-left: 0; text-indent: 0; }
@@ -213,11 +245,39 @@
             .nav-box { padding: 8pt 10pt; }
             .nav-title { font-size: 14pt; }
             .nav-box .entry { margin-left: 18pt; text-indent: -18pt; font-size: 12pt; }
-            .page-footer { padding: 24pt 12pt; }
+            .page-footer-wrap {
+                margin-top: auto;
+                margin-right: -10pt;
+                margin-bottom: 0;
+                margin-left: -10pt;
+            }
+            .page-footer-wrap iframe { height: 110px; }
             img { max-width: 100%; height: auto; }
         }
 
     </style>
+
+    <!--[if lte IE 8]>
+    <style>
+        body { display: block; }
+        .page-footer-wrap {
+            margin-top: 36pt;
+            margin-right: -90pt;
+            margin-bottom: 0;
+            margin-left: -90pt;
+            width: auto;
+            text-align: center;
+        }
+        .page-footer-wrap iframe {
+            display: block;
+            width: 100%;
+            margin: 0 auto;
+            vertical-align: top;
+        }
+    </style>
+    <![endif]-->
+
+
 </head>
 <body>
 
@@ -446,24 +506,97 @@
 <p class="final-text">至此，Windows Embedded Compact 7 开发环境安装完成</p>
 <p class="sub-final">请继续阅读“Windows Embedded Compact 7 镜像制作”</p>
 
-    <div class="nav-box">
-        <div class="nav-title">导航</div>
-        <p class="entry"><a href="index.html">教程索引</a><span class="badge">首页</span></p>
-        <p class="entry"><a href="wec7anz.html">Windows Embedded Compact 7 开发环境安装教程</a><span class="badge">环境搭建</span></p>
-        <p class="entry"><a href="wec7peiz.html">Windows Embedded Compact 7 镜像制作教程</a><span class="badge">镜像制作</span></p>
-        <p class="entry"><a href="OSDesignfanyi.html">OSDesign 架构树形图翻译</a><span class="badge">组件参考</span></p>
-        <p class="entry"><a href="ziyuan.html">Windows Embedded Compact 7 全套资源清单</a><span class="badge">资源下载</span></p>
+    <div class="nav-frame-wrap">
+        <iframe id="site-nav-frame" src="nav.html" title="导航" scrolling="auto"></iframe>
     </div>
 
 
 
-    <footer class="page-footer">
-        <p class="author">
-            <a href="https://space.bilibili.com/3546662595201297" target="_blank" rel="noopener noreferrer">
-                <span class="author-light">SYSTEM-</span><b>SZ</b><b> · </b><span class="author-light">bilibili</span>
-            </a>
-        </p>
-    </footer>
+    <div class="page-footer-wrap">
+        <iframe id="site-footer-frame" src="footer.html" title="页脚" scrolling="no"></iframe>
+    </div>
+    <script>
+        (function () {
+            var f = document.getElementById('site-footer-frame');
+            if (!f) return;
+            function setH(h) {
+                if (h > 0) f.style.height = Math.ceil(h) + 'px';
+            }
+            function onMsg(e) {
+                var d = e.data;
+                if (!d || d.type !== 'iframe-height' || d.id !== 'site-footer') return;
+                setH(d.height);
+            }
+            if (window.addEventListener) {
+                window.addEventListener('message', onMsg);
+            } else if (window.attachEvent) {
+                window.attachEvent('onmessage', onMsg);
+            }
+            function readHeight() {
+                try {
+                    var doc = f.contentDocument || (f.contentWindow && f.contentWindow.document);
+                    if (doc && doc.body) setH(doc.body.scrollHeight);
+                } catch (e) {}
+            }
+            function onReady(fn) {
+                if (window.addEventListener) {
+                    window.addEventListener('load', fn);
+                } else if (window.attachEvent) {
+                    window.attachEvent('onload', fn);
+                } else {
+                    window.onload = fn;
+                }
+            }
+            onReady(function () {
+                setTimeout(readHeight, 100);
+                setTimeout(readHeight, 400);
+            });
+            setTimeout(readHeight, 800);
+        })();
+    </script>
+
+    <!-- 接收 nav.html 上报的高度，自适应导航 iframe -->
+    <script>
+        (function () {
+            var f = document.getElementById('site-nav-frame');
+            if (!f) return;
+            function setH(h) {
+                if (h > 0) f.style.height = Math.ceil(h) + 'px';
+            }
+            /* 1. postMessage（现代浏览器 / IE8+） */
+            function onMsg(e) {
+                var d = e.data;
+                if (!d || d.type !== 'iframe-height' || d.id !== 'site-nav') return;
+                setH(d.height);
+            }
+            if (window.addEventListener) {
+                window.addEventListener('message', onMsg);
+            } else if (window.attachEvent) {
+                window.attachEvent('onmessage', onMsg);
+            }
+            /* 2. 同源直接读取兜底（IE6+，不依赖 postMessage） */
+            function readHeight() {
+                try {
+                    var doc = f.contentDocument || (f.contentWindow && f.contentWindow.document);
+                    if (doc && doc.body) setH(doc.body.scrollHeight);
+                } catch (e) {}
+            }
+            function onReady(fn) {
+                if (window.addEventListener) {
+                    window.addEventListener('load', fn);
+                } else if (window.attachEvent) {
+                    window.attachEvent('onload', fn);
+                } else {
+                    window.onload = fn;
+                }
+            }
+            onReady(function () {
+                setTimeout(readHeight, 100);
+                setTimeout(readHeight, 400);
+            });
+            setTimeout(readHeight, 800);
+        })();
+    </script>
 
 </body>
 </html>

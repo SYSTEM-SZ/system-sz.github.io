@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>页脚</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: auto;
+        background: transparent;
+        overflow: hidden;
+        font-size: 32px;              /* 字号基准，现代浏览器 + 老 IE 都能解析 */
+        font-size: 24pt;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+    body {
+        text-align: center;
+    }
+    .page-footer {
+        width: 100%;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+        padding: 18pt 24pt;
+        background: #E6F2FF;                                  /* 老 IE 降级为纯色 */
+        background: linear-gradient(to bottom, #FFFFFF 0%, #E6F2FF 100%);
+        text-align: center;
+    }
+    .page-footer .author {
+        font-size: 32px;
+        font-size: 24pt;
+        line-height: 1.2;
+        color: rgb(0, 120, 215);
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        white-space: nowrap;
+    }
+    .page-footer .author a,
+    .page-footer .author a:link,
+    .page-footer .author a:visited {
+        color: rgb(0, 120, 215);
+        text-decoration: none;
+        font-size: 32px;
+        font-size: 24pt;
+    }
+    .page-footer .author a:hover {
+        color: rgb(0, 120, 215);
+        text-decoration: underline;
+    }
+    .page-footer .author b {
+        font-weight: bold;
+        font-size: 32px;
+        font-size: 24pt;
+    }
+    .author-light {
+        font-weight: normal;
+    }
+
+    /* 仅现代浏览器指定字体；老 IE 不支持 @supports，整块被忽略，
+       因此没有任何 font-family 声明，使用浏览器默认字体 */
+    @supports (display: grid) {
+        body {
+            font-family: 宋体, SimSun, serif;
+        }
+        .page-footer .author {
+            font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+        }
+        .author-light {
+            font-family: "Microsoft YaHei Light", "Microsoft YaHei", Arial, sans-serif;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        .page-footer { padding: 24pt 12pt; }
+        .page-footer .author,
+        .page-footer .author a,
+        .page-footer .author b {
+            font-size: 21px;
+            font-size: 16pt;
+        }
+    }
+</style>
+</head>
+<body>
+    <footer class="page-footer">
+        <p class="author">
+            <a href="https://space.bilibili.com/3546662595201297" target="_blank" rel="noopener noreferrer">
+                <span class="author-light">SYSTEM-</span><b>SZ</b><b> · </b><span class="author-light">bilibili</span>
+            </a>
+        </p>
+    </footer>
+    <script>
+        (function () {
+            function report() {
+                var h = document.body ? document.body.scrollHeight : 0;
+                if (window.parent && window.parent !== window && window.parent.postMessage) {
+                    try {
+                        window.parent.postMessage({ type: 'iframe-height', id: 'site-footer', height: h }, '*');
+                    } catch (e) {}
+                }
+            }
+            function onReady(fn) {
+                if (window.addEventListener) {
+                    window.addEventListener('load', fn);
+                } else if (window.attachEvent) {
+                    window.attachEvent('onload', fn);
+                } else {
+                    window.onload = fn;
+                }
+            }
+            onReady(report);
+            if (window.addEventListener) {
+                window.addEventListener('resize', report);
+            } else if (window.attachEvent) {
+                window.attachEvent('onresize', report);
+            }
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(report);
+            }
+            setTimeout(report, 50);
+            setTimeout(report, 200);
+            setTimeout(report, 600);
+        })();
+    </script>
+</body>
+</html>

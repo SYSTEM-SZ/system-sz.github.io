@@ -254,12 +254,27 @@
                     document.body ? document.body.scrollHeight : 0,
                     document.documentElement ? document.documentElement.scrollHeight : 0
                 );
-                if (window.parent && window.parent !== window) {
-                    window.parent.postMessage({ type: 'iframe-height', id: 'downloads', height: h }, '*');
+                if (window.parent && window.parent !== window && window.parent.postMessage) {
+                    try {
+                        window.parent.postMessage({ type: 'iframe-height', id: 'downloads', height: h }, '*');
+                    } catch (e) {}
                 }
             }
-            window.addEventListener('load', report);
-            window.addEventListener('resize', report);
+            function onReady(fn) {
+                if (window.addEventListener) {
+                    window.addEventListener('load', fn);
+                } else if (window.attachEvent) {
+                    window.attachEvent('onload', fn);
+                } else {
+                    window.onload = fn;
+                }
+            }
+            onReady(report);
+            if (window.addEventListener) {
+                window.addEventListener('resize', report);
+            } else if (window.attachEvent) {
+                window.attachEvent('onresize', report);
+            }
             if (document.fonts && document.fonts.ready) {
                 document.fonts.ready.then(report);
             }

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>导航</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: auto;
+        background: transparent;
+        overflow: auto;
+        font-family: 宋体, SimSun, serif;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    /* 导航框：不设垂直外边距，间距由父页面 .nav-frame-wrap 控制 */
+    .nav-box {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1pt solid blue;
+        padding: 12pt 18pt;
+        margin: 0;
+        background: transparent;
+        font-family: 宋体, SimSun, serif;
+    }
+    .nav-title {
+        font-size: 18pt;
+        color: blue;
+        font-weight: bold;
+        margin: 0 0 8pt 0;
+    }
+    .nav-box .entry {
+        font-size: 14pt;
+        color: black;
+        margin: 0 0 0 36pt;
+        text-indent: -18pt;
+        padding: 3pt 0;
+        line-height: 1.6;
+    }
+    .nav-box .entry a {
+        color: blue;
+        text-decoration: underline;
+    }
+    .nav-box .entry a:hover {
+        color: #0000CC;
+    }
+    .nav-box .entry .badge {
+        color: #666;
+        font-size: 12pt;
+        margin-left: 8pt;
+    }
+
+    @media screen and (max-width: 768px) {
+        .nav-box { padding: 8pt 10pt; }
+        .nav-title { font-size: 14pt; }
+        .nav-box .entry { margin-left: 18pt; text-indent: -18pt; font-size: 12pt; }
+    }
+</style>
+</head>
+<body>
+
+    <div class="nav-box">
+        <div class="nav-title">导航</div>
+        <p class="entry"><a href="index.html" target="_top">教程索引</a><span class="badge">首页</span></p>
+        <p class="entry"><a href="wec7anz.html" target="_top">Windows Embedded Compact 7 开发环境安装教程</a><span class="badge">环境搭建</span></p>
+        <p class="entry"><a href="wec7peiz.html" target="_top">Windows Embedded Compact 7 镜像制作教程</a><span class="badge">镜像制作</span></p>
+        <p class="entry"><a href="OSDesignfanyi.html" target="_top">OSDesign 架构树形图翻译</a><span class="badge">组件参考</span></p>
+        <p class="entry"><a href="ziyuan.html" target="_top">Windows Embedded Compact 7 全套资源清单</a><span class="badge">资源下载</span></p>
+    </div>
+
+    <!-- 主动向父页面报告真实高度 -->
+    <script>
+        (function () {
+            function report() {
+                var h = Math.max(
+                    document.body ? document.body.scrollHeight : 0,
+                    document.documentElement ? document.documentElement.scrollHeight : 0
+                );
+                if (window.parent && window.parent !== window && window.parent.postMessage) {
+                    try {
+                        window.parent.postMessage({ type: 'iframe-height', id: 'site-nav', height: h }, '*');
+                    } catch (e) {}
+                }
+            }
+            function onReady(fn) {
+                if (window.addEventListener) {
+                    window.addEventListener('load', fn);
+                } else if (window.attachEvent) {
+                    window.attachEvent('onload', fn);
+                } else {
+                    window.onload = fn;
+                }
+            }
+            onReady(report);
+            if (window.addEventListener) {
+                window.addEventListener('resize', report);
+            } else if (window.attachEvent) {
+                window.attachEvent('onresize', report);
+            }
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(report);
+            }
+            setTimeout(report, 50);
+            setTimeout(report, 200);
+            setTimeout(report, 600);
+        })();
+    </script>
+
+</body>
+</html>
