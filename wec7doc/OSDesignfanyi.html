@@ -246,6 +246,78 @@
             .page-footer-wrap iframe { height: 110px; }
         }
 
+    /* ---------- 访问统计入口（页尾右下角，不浮空） ---------- */
+    .wts-link-wrap {
+        position: relative;
+        text-align: right;
+        margin-top: 12pt;
+        margin-right: -90pt;
+        margin-bottom: 0;
+        padding-right: 16px;
+        font-family: 宋体, SimSun, serif;
+    }
+    .wts-link-btn {
+        display: inline-block;
+        font-size: 12pt;
+        color: #888;
+        text-decoration: underline;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+        padding: 0;
+    }
+    .wts-link-btn:hover {
+        color: #666;
+    }
+    .wts-panel {
+        display: none;
+        position: absolute;
+        right: 16px;
+        bottom: 100%;
+        margin-bottom: 8px;
+        width: 360px;
+        max-width: calc(100vw - 32px);
+        height: 420px;
+        max-height: 60vh;
+        background: #fff;
+        border: 1pt solid blue;
+        z-index: 9999;
+        overflow: auto;
+        box-sizing: border-box;
+    }
+    .wts-panel iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background: #fff;
+    }
+    .wts-close {
+        position: absolute;
+        top: 2px;
+        right: 4px;
+        font-size: 14pt;
+        line-height: 1;
+        color: blue;
+        cursor: pointer;
+        background: #fff;
+        border: none;
+        padding: 0 4px;
+        z-index: 1;
+    }
+    @media screen and (max-width: 768px) {
+        .wts-link-wrap {
+            margin-right: -10pt;
+            padding-right: 8px;
+        }
+        .wts-link-btn { font-size: 10pt; }
+        .wts-panel {
+            right: 8px;
+            width: 320px;
+            height: 360px;
+        }
+    }
+
     </style>
 
     <!--[if lte IE 7]>
@@ -284,6 +356,36 @@
             width: 100%;
             margin: 0 auto;
             vertical-align: top;
+        }
+    </style>
+    <![endif]-->
+
+
+    <!--[if lte IE 8]>
+    <style>
+        .wts-link-wrap {
+            position: relative;
+            text-align: right;
+            margin: 12pt 0 0 0;
+            padding-right: 16px;
+        }
+        .wts-panel {
+            position: static;
+            display: none;
+            width: 100%;
+            height: 400px;
+            max-width: none;
+            max-height: none;
+            margin: 8px 0 0 0;
+            border: 1pt solid blue;
+            background: #fff;
+            overflow: auto;
+        }
+        .wts-panel iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            display: block;
         }
     </style>
     <![endif]-->
@@ -1764,6 +1866,40 @@
     <div class="nav-frame-wrap">
         <iframe id="site-nav-frame" src="nav.html" title="导航" scrolling="auto"></iframe>
     </div>
+
+
+    <!-- 访问统计入口（页尾右下角，不浮空） -->
+    <div class="wts-link-wrap">
+        <a class="wts-link-btn" id="wts-toggle" href="#" onclick="return false;">访问统计</a>
+        <div class="wts-panel" id="wts-panel">
+            <button class="wts-close" id="wts-close" title="关闭" type="button">×</button>
+            <iframe id="wts-frame" title="访问统计" src="wts/OSDesignfanyi-wts.html" scrolling="auto"></iframe>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var toggle = document.getElementById('wts-toggle');
+            var panel = document.getElementById('wts-panel');
+            var closeBtn = document.getElementById('wts-close');
+
+            function close() {
+                panel.style.display = 'none';
+            }
+            toggle.onclick = function (e) {
+                e = e || window.event;
+                if (e.preventDefault) { e.preventDefault(); } else { e.returnValue = false; }
+                panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+                return false;
+            };
+            closeBtn.onclick = function (e) {
+                e = e || window.event;
+                if (e.stopPropagation) { e.stopPropagation(); }
+                close();
+                return false;
+            };
+        })();
+    </script>
+
 
     <div class="page-footer-wrap">
         <iframe id="site-footer-frame" src="footer.html" title="页脚" scrolling="no"></iframe>
